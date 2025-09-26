@@ -1,0 +1,227 @@
+{
+  "version": "1.0.0",
+  "mcpServers": {
+    "calculator": {
+      "tools": [
+        {
+          "name": "calculator",
+          "description": "For mathematical calculation, always use this tool to calculate the result of a JavaScript expression. Math object and basic operations are available.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "javascript_expression": {
+                "type": "string",
+                "description": "JavaScript expression to evaluate"
+              }
+            },
+            "required": [
+              "javascript_expression"
+            ],
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "lastUpdated": "2025-09-26 17:25:17",
+      "serverConfig": {
+        "name": "calculator",
+        "type": "stdio",
+        "command": "node",
+        "args": [
+          "e:\\Tools\\esp\\MCP\\MCP_Service\\mcpServers\\calculator.js"
+        ],
+        "reconnect": {
+          "enabled": true,
+          "maxAttempts": 5,
+          "initialInterval": 3000,
+          "maxInterval": 30000,
+          "backoffStrategy": "exponential",
+          "backoffMultiplier": 1.5,
+          "timeout": 10000,
+          "jitter": true
+        },
+        "ping": {
+          "enabled": true,
+          "interval": 30000,
+          "timeout": 5000,
+          "maxFailures": 3,
+          "startDelay": 5000
+        },
+        "timeout": 30000
+      },
+      "configHash": "afd665eeb9a802bfea8dc1ce8adb6526d09dbc86acbe22f80bcf1f1088427cdf",
+      "version": "1.0.0"
+    },
+    "datetime": {
+      "tools": [
+        {
+          "name": "get_current_time",
+          "description": "Get the current time in various formats",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "description": "Time format: 'iso' (default), 'timestamp', 'locale', 'time-only'"
+              }
+            },
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "get_current_date",
+          "description": "Get the current date in various formats",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "type": "string",
+                "description": "Date format: 'iso' (default), 'locale', 'date-only', 'yyyy-mm-dd'"
+              }
+            },
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "format_datetime",
+          "description": "Format a given date/time string or timestamp into specified format",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "datetime": {
+                "type": "string",
+                "description": "Date/time string or timestamp to format"
+              },
+              "format": {
+                "type": "string",
+                "description": "Output format: 'iso', 'locale', 'timestamp', 'yyyy-mm-dd', 'custom'"
+              },
+              "custom_format": {
+                "type": "string",
+                "description": "Custom format string (when format is 'custom')"
+              }
+            },
+            "required": [
+              "datetime"
+            ],
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "add_time",
+          "description": "Add or subtract time from a given date/time",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "datetime": {
+                "type": "string",
+                "description": "Base date/time string or timestamp"
+              },
+              "amount": {
+                "type": "number",
+                "description": "Amount to add (positive) or subtract (negative)"
+              },
+              "unit": {
+                "type": "string",
+                "description": "Time unit: 'milliseconds', 'seconds', 'minutes', 'hours', 'days', 'weeks', 'months', 'years'"
+              }
+            },
+            "required": [
+              "datetime",
+              "amount",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "lastUpdated": "2025-09-26 17:25:17",
+      "serverConfig": {
+        "name": "datetime",
+        "type": "stdio",
+        "command": "node",
+        "args": [
+          "e:\\Tools\\esp\\MCP\\MCP_Service\\mcpServers\\datetime.js"
+        ],
+        "reconnect": {
+          "enabled": true,
+          "maxAttempts": 5,
+          "initialInterval": 3000,
+          "maxInterval": 30000,
+          "backoffStrategy": "exponential",
+          "backoffMultiplier": 1.5,
+          "timeout": 10000,
+          "jitter": true
+        },
+        "ping": {
+          "enabled": true,
+          "interval": 30000,
+          "timeout": 5000,
+          "maxFailures": 3,
+          "startDelay": 5000
+        },
+        "timeout": 30000
+      },
+      "configHash": "a555d4a645954a4a70f867b119ec5e1a9b9f435df48dfab1d4ebbb2e5b3f9dca",
+      "version": "1.0.0"
+    },
+    "music": {
+      "tools": [
+        {
+          "name": "play_music",
+          "description": "Tìm và phát nhạc từ YouTube",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Tên bài hát hoặc nghệ sĩ cần tìm"
+              }
+            },
+            "required": [
+              "query"
+            ]
+          }
+        }
+      ],
+      "lastUpdated": "2025-09-26 17:25:18",
+      "serverConfig": {
+        "name": "music",
+        "type": "stdio",
+        "command": "node",
+        "args": [
+          "e:\\Tools\\esp\\MCP\\MCP_Service\\mcpServers\\music.js"
+        ],
+        "reconnect": {
+          "enabled": true,
+          "maxAttempts": 5,
+          "initialInterval": 3000,
+          "maxInterval": 30000,
+          "backoffStrategy": "exponential",
+          "backoffMultiplier": 1.5,
+          "timeout": 10000,
+          "jitter": true
+        },
+        "ping": {
+          "enabled": true,
+          "interval": 30000,
+          "timeout": 5000,
+          "maxFailures": 3,
+          "startDelay": 5000
+        },
+        "timeout": 30000
+      },
+      "configHash": "278e9c6d72fced74d584d2d0a864967e01409c5ce51f25cf0681fb62e8d23cbe",
+      "version": "1.0.0"
+    }
+  },
+  "metadata": {
+    "lastGlobalUpdate": "2025-09-26 17:25:18",
+    "totalWrites": 68,
+    "createdAt": "2025-09-26 13:38:36"
+  }
+}

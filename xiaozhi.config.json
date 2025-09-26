@@ -1,0 +1,234 @@
+{
+  "mcpEndpoint": "wss://api.xiaozhi.me/mcp/?token=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUwMTI0NywiYWdlbnRJZCI6NzA4MDUxLCJlbmRwb2ludElkIjoiYWdlbnRfNzA4MDUxIiwicHVycG9zZSI6Im1jcC1lbmRwb2ludCIsImlhdCI6MTc1ODg2ODY0NywiZXhwIjoxNzkwNDI2MjQ3fQ.gJ582OH4sKQorIXU4K7Fo5DHyEhzotT5cOUiPCUPx_xU2ZTFxSeKDjxoHNECj92YaY2QqOJJRfovHYDObbjrqw",
+  "mcpServers": {
+    "calculator": {
+      "command": "node",
+      "args": [
+        "./mcpServers/calculator.js"
+      ]
+    },
+    "datetime": {
+      "command": "node",
+      "args": [
+        "./mcpServers/datetime.js"
+      ]
+    },
+    "music": {
+      "command": "node",
+      "args": [
+        "./mcpServers/music.js"
+      ]
+    }
+  },
+  "connection": {
+    "heartbeatInterval": 30000,
+    "heartbeatTimeout": 10000,
+    "reconnectInterval": 5000
+  },
+  "webUI": {
+    "port": 9999
+  },
+  "services": [],
+  "mcpServerConfig": {
+    "calculator": {
+      "tools": {
+        "calculator": {
+          "description": "For mathematical calculation, always use this tool to calculate the result of a JavaScript expression. Math object and basic operations are available.",
+          "enable": true
+        }
+      }
+    },
+    "datetime": {
+      "tools": {
+        "get_current_time": {
+          "description": "Get the current time in various formats",
+          "enable": true
+        },
+        "get_current_date": {
+          "description": "Get the current date in various formats",
+          "enable": true
+        },
+        "format_datetime": {
+          "description": "Format a given date/time string or timestamp into specified format",
+          "enable": true
+        },
+        "add_time": {
+          "description": "Add or subtract time from a given date/time",
+          "enable": true
+        }
+      }
+    },
+    "music": {
+      "tools": {
+        "play_music": {
+          "description": "Tìm và phát nhạc từ YouTube",
+          "enable": true
+        }
+      }
+    }
+  },
+  "customMCP": {
+    "tools": [
+      {
+        "name": "calculator__calculator",
+        "description": "For mathematical calculation, always use this tool to calculate the result of a JavaScript expression. Math object and basic operations are available.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "javascript_expression": {
+              "type": "string",
+              "description": "JavaScript expression to evaluate"
+            }
+          },
+          "required": [
+            "javascript_expression"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "handler": {
+          "type": "mcp",
+          "config": {
+            "serviceName": "calculator",
+            "toolName": "calculator"
+          }
+        }
+      },
+      {
+        "name": "datetime__get_current_time",
+        "description": "Get the current time in various formats",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": "string",
+              "description": "Time format: 'iso' (default), 'timestamp', 'locale', 'time-only'"
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "handler": {
+          "type": "mcp",
+          "config": {
+            "serviceName": "datetime",
+            "toolName": "get_current_time"
+          }
+        }
+      },
+      {
+        "name": "datetime__get_current_date",
+        "description": "Get the current date in various formats",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": "string",
+              "description": "Date format: 'iso' (default), 'locale', 'date-only', 'yyyy-mm-dd'"
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "handler": {
+          "type": "mcp",
+          "config": {
+            "serviceName": "datetime",
+            "toolName": "get_current_date"
+          }
+        }
+      },
+      {
+        "name": "datetime__format_datetime",
+        "description": "Format a given date/time string or timestamp into specified format",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datetime": {
+              "type": "string",
+              "description": "Date/time string or timestamp to format"
+            },
+            "format": {
+              "type": "string",
+              "description": "Output format: 'iso', 'locale', 'timestamp', 'yyyy-mm-dd', 'custom'"
+            },
+            "custom_format": {
+              "type": "string",
+              "description": "Custom format string (when format is 'custom')"
+            }
+          },
+          "required": [
+            "datetime"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "handler": {
+          "type": "mcp",
+          "config": {
+            "serviceName": "datetime",
+            "toolName": "format_datetime"
+          }
+        }
+      },
+      {
+        "name": "datetime__add_time",
+        "description": "Add or subtract time from a given date/time",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "datetime": {
+              "type": "string",
+              "description": "Base date/time string or timestamp"
+            },
+            "amount": {
+              "type": "number",
+              "description": "Amount to add (positive) or subtract (negative)"
+            },
+            "unit": {
+              "type": "string",
+              "description": "Time unit: 'milliseconds', 'seconds', 'minutes', 'hours', 'days', 'weeks', 'months', 'years'"
+            }
+          },
+          "required": [
+            "datetime",
+            "amount",
+            "unit"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "handler": {
+          "type": "mcp",
+          "config": {
+            "serviceName": "datetime",
+            "toolName": "add_time"
+          }
+        }
+      },
+      {
+        "name": "music__play_music",
+        "description": "Tìm và phát nhạc từ YouTube",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Tên bài hát hoặc nghệ sĩ cần tìm"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "handler": {
+          "type": "mcp",
+          "config": {
+            "serviceName": "music",
+            "toolName": "play_music"
+          }
+        }
+      }
+    ]
+  }
+}
