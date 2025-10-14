@@ -1,26 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Docker Website</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 50px;
-            background-color: #f0f0f0;
-        }
-        h1 {
-            color: #333;
-        }
-        p {
-            font-size: 18px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animated Static Website ✨</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      animation: fadeInDown 1.5s ease-out;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    /* Nút lung linh */
+    .glow-button {
+      background-color: #ffffff20;
+      border: 2px solid #fff;
+      padding: 15px 30px;
+      font-size: 1rem;
+      border-radius: 30px;
+      color: #fff;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.3s ease;
+    }
+
+    .glow-button::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, #ffffff60 10%, transparent 10.01%);
+      background-size: 50% 50%;
+      transform: scale(0);
+      transition: transform 0.5s ease;
+    }
+
+    .glow-button:hover {
+      background-color: #ffffff40;
+    }
+
+    .glow-button:hover::before {
+      transform: scale(1);
+    }
+
+    /* Bong bóng bay */
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: rise 10s infinite ease-in;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.7; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Welcome to My Docker Website!</h1>
-    <p>This is a simple website running in a Docker container.</p>
+  <h1>✨ Welcome to My Animated Website ✨</h1>
+  <p>This is a simple static site with cool CSS animations.</p>
+  <button class="glow-button" onclick="alert('🚀 You clicked the animated button!')">
+    Click Me
+  </button>
+
+  <script>
+    // Tạo bong bóng ngẫu nhiên
+    function createBubble() {
+      const bubble = document.createElement('div');
+      bubble.classList.add('bubble');
+      const size = Math.random() * 60 + 20; // 20 - 80px
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${Math.random() * 100}%`;
+      bubble.style.animationDuration = `${8 + Math.random() * 5}s`;
+      document.body.appendChild(bubble);
+
+      // Xóa khi animation kết thúc
+      bubble.addEventListener('animationend', () => {
+        bubble.remove();
+      });
+    }
+
+    setInterval(createBubble, 600);
+  </script>
 </body>
 </html>
