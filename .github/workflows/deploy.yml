@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main  # Chạy khi có thay đổi trên nhánh main (hoặc nhánh bạn muốn deploy)
+      - develop
 
 jobs:
   build:
@@ -25,6 +25,8 @@ jobs:
           # npm install
           # npm run build
           # Nếu chỉ là website tĩnh, bước này có thể không cần thiết.
+          mkdir deploy
+          cp gif.html deploy/index.html
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4.2.0
