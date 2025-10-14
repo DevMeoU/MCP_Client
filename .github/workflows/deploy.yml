@@ -1,0 +1,34 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main  # Chạy khi có thay đổi trên nhánh main (hoặc nhánh bạn muốn deploy)
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2  # Kiểm tra mã nguồn của bạn từ repository
+
+      - name: Set up Node.js (nếu cần sử dụng build công cụ như npm hoặc yarn)
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+
+      - name: Build the site (nếu có bước build)
+        run: |
+          # Chạy các lệnh build website của bạn ở đây (nếu cần)
+          # Ví dụ nếu bạn dùng Node.js:
+          # npm install
+          # npm run build
+          # Nếu chỉ là website tĩnh, bước này có thể không cần thiết.
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4.2.0
+        with:
+          branch: gh-pages  # Đẩy nội dung vào branch `gh-pages`
+          folder: .  # Thư mục chứa website, có thể thay đổi nếu bạn có thư mục build riêng
+          token: ${{ secrets.GITHUB_TOKEN }}  # GitHub tự động cung cấp token để xác thực
