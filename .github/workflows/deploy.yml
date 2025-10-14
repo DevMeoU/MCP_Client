@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v2  # Kiểm tra mã nguồn của bạn từ repository
@@ -32,5 +32,5 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4.2.0
         with:
           branch: gh-pages  # Đẩy nội dung vào branch `gh-pages`
-          folder: .  # Thư mục chứa website, có thể thay đổi nếu bạn có thư mục build riêng
+          folder: deploy  # Thư mục chứa website, có thể thay đổi nếu bạn có thư mục build riêng
           token: ${{ secrets.GITHUB_TOKEN }}  # GitHub tự động cung cấp token để xác thực
